@@ -50,6 +50,16 @@ router.get("/admin/requests", async (req, res) => {
   }
 });
 
+/* ================= ADMIN: GET ALL ENROLLMENTS FOR STATS ================= */
+router.get("/admin/all", async (req, res) => {
+  try {
+    const enrollments = await Enrollment.find({});
+    res.json(enrollments);
+  } catch (err) {
+    res.status(500).json({ msg: "Server error" });
+  }
+});
+
 /* ================= ADMIN: APPROVE ================= */
 router.post("/admin/approve/:id", async (req, res) => {
   try {
